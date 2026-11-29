@@ -212,10 +212,10 @@ additional shader scaling.
 
 ## Update an existing installation
 
-1. Back up edited pack files and saved OptiShaders presets at every scope you use.
-   Automatic presets normally live in RetroArch's configuration directory. Presets
-   saved with **Save Preset As** (1.22.2) or **Save Shader Preset As** (1.21.0)
-   normally use the configured **Video Shader** directory. See
+1. Back up edited pack files and saved OptiShaders presets. For each automatic
+   preset, record its scope. For each manually named preset, record its filename
+   and folder. Automatic presets normally live in RetroArch's configuration
+   directory, and named presets normally use the **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
 2. Download and extract the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
@@ -227,9 +227,15 @@ additional shader scaling.
      the result before replacing a saved preset.
    - If you **kept the supplied shader chain**, load the matching updated preset,
      reapply any parameter changes, and turn **Simple Presets** on.
-4. [Save each look](#save-your-choice) with the same **Global**, **Core**,
-   **Content Directory** or **Game** scope that it had before. Reload the affected games and verify the
-   saved looks before removing the older installation.
+4. Save and check each restored look the same way you used it before.
+   - **Automatic preset.** In the [preset menu](#save-your-choice), save at its
+     original **Global**, **Core**, **Content Directory** or **Game** scope.
+     Reload an affected game and check which look loads at startup.
+   - **Manually named preset.** Use **Manage Presets → Save Preset As** (1.22.2)
+     or **Save Preset → Save Shader Preset As** (1.21.0) to save the restored
+     preset under its original filename and path. Open **Quick Menu → Shaders →
+     Load Preset** and select that file to check it.
+   Keep the backup until you have verified the restored look.
 
 **Update Slang Shaders** refreshes the shared collection. The v0.9.2 pack supplies
 `shaders/optishaders-guest-deconvergence-ntsc.slang`, which fixes Glow and the
