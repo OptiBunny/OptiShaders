@@ -12,27 +12,19 @@ CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcole
 
 ## Prerequisites
 
-Before installing the pack, you need:
-
 - **RetroArch** with a video driver that supports Slang shaders, such as **vulkan** or **glcore**.
 - The **Gearcoleco** core, the **ColecoVision BIOS**, and a game.
 - The **Slang shader collection**, installed through RetroArch's shader updater
   or downloaded manually.
 
-These are installed separately. OptiShaders supplies complete presets adapted
-from RetroCrisis and five shader stages: two custom signal stages and modified
-Guest horizontal-filter, scanline and deconvergence stages. A separate RetroCrisis installation
-is not required. The remaining shared Guest shaders and lookup images come from
-the Slang collection.
+OptiShaders includes the adapted RetroCrisis presets and five shader stages.
+The Slang collection supplies the remaining shaders and lookup images. You can
+skip a separate RetroCrisis installation.
 
 ### Set the video driver
 
-Open **Settings → Drivers → Video** and choose a Slang-compatible driver available
-on your platform, such as **vulkan** or **glcore**. Fully restart RetroArch after
-changing it.
-
-The presets use `.slangp` files. They need a Slang-compatible driver to appear
-and load correctly.
+Open **Settings → Drivers → Video** and select a Slang-compatible driver. Fully
+restart RetroArch after changing it so you can see and load `.slangp` presets.
 
 ### Set up Gearcoleco
 
@@ -223,8 +215,10 @@ additional shader scaling.
 
 ## Update an existing installation
 
-1. Back up your edited pack files and saved OptiShaders presets, including core,
-   content-directory and game presets. Include a global preset if it uses OptiShaders.
+1. Back up edited pack files and saved OptiShaders presets at every scope you use.
+   Automatic presets normally live in RetroArch's configuration directory. **Save
+   Preset As** normally uses the configured **Video Shader** directory. See
+   [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
 2. Download and extract the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
@@ -235,19 +229,10 @@ additional shader scaling.
 4. Reload the affected games and check that their saved looks load correctly
    before removing an older installation.
 
-Automatic shader presets normally live in RetroArch's configuration directory.
-Files saved with **Save Preset As** normally use the configured **Video
-Shader** directory; include those in your backup if you use them. See
-[RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
-
-The Glow and right-edge fixes are in the bundled
-`shaders/optishaders-guest-deconvergence-ntsc.slang` stage. RetroArch's
-**Update Slang Shaders** command updates the shared collection. Copy the complete
-v0.9.2 pack to install the corrected bundled stage. Older full saved presets may
-still use older shader paths or omit the field and RF-noise counter settings.
-Reload a supplied preset, reapply your adjustments, enable **Simple Presets**,
-and save it again.
-Replacing shader files alone does not update a saved full preset.
+**Update Slang Shaders** refreshes the shared collection. The v0.9.2 pack supplies
+`shaders/optishaders-guest-deconvergence-ntsc.slang`, which fixes Glow and the
+right edge of the image. Older full presets can retain old shader paths or omit
+the field and RF-noise counter settings until you update those presets.
 
 Saved presets can refer to the original files by path. If you rename or move
 the pack, load a preset from its new location and save it again.
