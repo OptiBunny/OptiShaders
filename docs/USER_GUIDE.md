@@ -5,81 +5,10 @@ CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcole
 **v0.9.2 · 63 presets · 9 looks · 720p to 4K**
 
 [Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip)
-· [Install](#install)
+· [First-time setup](#prerequisites)
 · [Choose a preset](#choose-a-preset)
+· [Update an existing installation](#update-an-existing-installation)
 · [Troubleshooting](#troubleshooting)
-
-## What's new in v0.9.2
-
-- Fixed colour bleeding from **Bloom** into **Glow** when a colour-channel offset
-  is active and **Deconvergence Strength** is below **1.0**.
-- Fixed a thin processed strip at the right edge at high resolutions. **Show
-  Original Image** at **1.0 (100%)** now shows the original image across the full
-  width. Fractional settings retain their previous split position.
-
-All 63 presets retain their supplied settings.
-
-Open a supplied `.slangp` file in a text editor to check which version you installed.
-Presets from [the v0.9.2 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.2) begin with
-`# OptiShaders ColecoVision v0.9.2;`.
-
-## Changes in earlier releases
-
-- Keeps **NTSC RF Noise** active when the frame counter becomes large. The RF
-  look enables this noise by default; the same correction applies when you
-  enable it in the other NTSC signal looks. **RGB** and **RGB 100** are unchanged.
-- RF noise now uses a repeating **65,536-frame seed cycle**. The first 65,536
-  frame seeds and the noise controls are unchanged. Reload a supplied preset
-  after updating so the new setting is included.
-
-The pack also includes these earlier fixes:
-
-- Corrects **Rolling Scanlines** phase when the frame counter becomes large,
-  preserving motion and the scanline position within each row. Both directions
-  and saved fractional speeds remain supported. All supplied presets keep this
-  optional effect at **0**.
-
-- Keeps odd/even fields alternating in enabled normal **Interlace Mode** settings
-  (**1–3** and **6**) when the frame counter becomes large. Supplied presets keep
-  this control at **0** (off); interpolation modes **4–5** are unchanged. Reload
-  a supplied preset when updating so its new field-counter setting is included.
-
-- Keeps optional **Hum Bar** motion at the intended phase when the frame counter
-  becomes large. The correction covers **Hum Bar Speed** settings from **5** to
-  **200**, including saved fractional values. The intensity and direction
-  controls are unchanged, and all supplied presets leave this effect at **0**.
-
-- Prevents repeated frames in animated **Add Noise** when the frame counter
-  becomes large. This affects positive noise amounts in both **Colored** and
-  **Luma** modes. Negative amounts keep their fixed pattern, and all supplied
-  presets still leave this optional effect at **0**.
-
-- Keeps the mask-width table lookup in range when **CRT Mask** is disabled
-  (value **-1**), including all nine supplied Steam Deck presets. The disabled
-  mask control and all enabled mask selections retain their behavior.
-
-- Keeps bloom and positive halation calculations defined at high custom
-  **Bright Boost Dark Pixels** or **Bright Boost Bright Pixels** settings.
-  Negative light contributions are bounded at zero before gamma conversion.
-  The supplied presets and their default settings are unchanged.
-
-- Prevents bright corner artefacts and undefined pixels when custom vertical
-  shift or negative overscan settings move the picture away from the viewport
-  edges. Supplied preset settings are unchanged.
-
-- Keeps the complete image visible when shader **Integer Scaling** is **1** or
-  **2** and the viewport becomes shorter than the game image. Both affected
-  stages now use fractional scaling in that case, avoiding undefined sampling.
-  All supplied presets use **0**, which is unchanged.
-
-- Fixes horizontal cropping when **Speedup w. higher Internal Res.** is set to
-  **2**, **3**, or **4** in the seven looks that use signal encoding. Previously,
-  setting it to **2**, for example, stretched the left half across the screen.
-  All supplied presets use **1**. The **RGB** and **RGB 100** looks bypass encoding.
-
-This version includes the earlier corrections to scanline rendering and
-horizontal filtering, including **Sharpness Definition** at **0**. For an
-existing installation, follow the [update steps](#update-an-existing-installation).
 
 ## Prerequisites
 
@@ -121,14 +50,18 @@ This installs the shared Guest shaders and lookup images used by OptiShaders.
 
 If the updater is unavailable, download the
 [official Slang collection](https://github.com/libretro/slang-shaders) using
-**Code → Download ZIP**. Extract its contents into your `shaders_slang/` directory.
-The `crt/` folder must sit directly inside it, without an extra
-`slang-shaders-master/` folder in between.
+**Code → Download ZIP**. In RetroArch, open **Settings → Directory → Video Shader**
+to find your shader directory. Extract the collection into `shaders_slang/` there.
+If the configured directory is already `shaders_slang/`, extract directly into it.
+Check that `shaders_slang/crt/` exists after extraction. An extra
+`slang-shaders-master/` folder between them breaks the preset paths.
 
 For more about RetroArch's shader setup, see the
 [RetroArch shader guide](https://docs.libretro.com/guides/shaders/).
 
 ## Install
+
+For a first installation, complete the [prerequisites](#prerequisites) before copying the pack.
 
 1. Download and extract **`OptiShaders-ColecoVision-Gearcoleco.zip`**.
 2. Find your shader location under **Settings → Directory → Video Shader**.
@@ -292,7 +225,8 @@ additional shader scaling.
 
 1. Back up your edited pack files and saved OptiShaders presets, including core,
    content-directory and game presets. Include a global preset if it uses OptiShaders.
-2. Copy the new **`OptiShaders`** folder into the same Slang shader directory,
+2. Download and extract the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip).
+   Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
 3. For each saved OptiShaders look, load the matching preset from the new folder,
    reapply your parameter changes, turn **Simple Presets** on, and save at its
@@ -356,6 +290,78 @@ automatically, try a short delay:
 4. Load the game again. Save your RetroArch configuration to keep the setting.
 
 This can give the core time to initialize before RetroArch applies the saved shader.
+
+## What's new in v0.9.2
+
+- Fixed colour bleeding from **Bloom** into **Glow** when a colour-channel offset
+  is active and **Deconvergence Strength** is below **1.0**.
+- Fixed a thin processed strip at the right edge at high resolutions. **Show
+  Original Image** at **1.0 (100%)** now shows the original image across the full
+  width. Fractional settings retain their previous split position.
+
+All 63 presets retain their supplied settings.
+
+Open a supplied `.slangp` file in a text editor to check which version you installed.
+Presets from [the v0.9.2 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.2) begin with
+`# OptiShaders ColecoVision v0.9.2;`.
+
+## Changes in earlier releases
+
+- Keeps **NTSC RF Noise** active when the frame counter becomes large. The RF
+  look enables this noise by default; the same correction applies when you
+  enable it in the other NTSC signal looks. **RGB** and **RGB 100** are unchanged.
+- RF noise now uses a repeating **65,536-frame seed cycle**. The first 65,536
+  frame seeds and the noise controls are unchanged. Reload a supplied preset
+  after updating so the new setting is included.
+
+The pack also includes these earlier fixes:
+
+- Corrects **Rolling Scanlines** phase when the frame counter becomes large,
+  preserving motion and the scanline position within each row. Both directions
+  and saved fractional speeds remain supported. All supplied presets keep this
+  optional effect at **0**.
+
+- Keeps odd/even fields alternating in enabled normal **Interlace Mode** settings
+  (**1–3** and **6**) when the frame counter becomes large. Supplied presets keep
+  this control at **0** (off); interpolation modes **4–5** are unchanged. Reload
+  a supplied preset when updating so its new field-counter setting is included.
+
+- Keeps optional **Hum Bar** motion at the intended phase when the frame counter
+  becomes large. The correction covers **Hum Bar Speed** settings from **5** to
+  **200**, including saved fractional values. The intensity and direction
+  controls are unchanged, and all supplied presets leave this effect at **0**.
+
+- Prevents repeated frames in animated **Add Noise** when the frame counter
+  becomes large. This affects positive noise amounts in both **Colored** and
+  **Luma** modes. Negative amounts keep their fixed pattern, and all supplied
+  presets still leave this optional effect at **0**.
+
+- Keeps the mask-width table lookup in range when **CRT Mask** is disabled
+  (value **-1**), including all nine supplied Steam Deck presets. The disabled
+  mask control and all enabled mask selections retain their behavior.
+
+- Keeps bloom and positive halation calculations defined at high custom
+  **Bright Boost Dark Pixels** or **Bright Boost Bright Pixels** settings.
+  Negative light contributions are bounded at zero before gamma conversion.
+  The supplied presets and their default settings are unchanged.
+
+- Prevents bright corner artefacts and undefined pixels when custom vertical
+  shift or negative overscan settings move the picture away from the viewport
+  edges. Supplied preset settings are unchanged.
+
+- Keeps the complete image visible when shader **Integer Scaling** is **1** or
+  **2** and the viewport becomes shorter than the game image. Both affected
+  stages now use fractional scaling in that case, avoiding undefined sampling.
+  All supplied presets use **0**, which is unchanged.
+
+- Fixes horizontal cropping when **Speedup w. higher Internal Res.** is set to
+  **2**, **3**, or **4** in the seven looks that use signal encoding. Previously,
+  setting it to **2**, for example, stretched the left half across the screen.
+  All supplied presets use **1**. The **RGB** and **RGB 100** looks bypass encoding.
+
+This version includes the earlier corrections to scanline rendering and
+horizontal filtering, including **Sharpness Definition** at **0**. For an
+existing installation, follow the [update steps](#update-an-existing-installation).
 
 ## Credits and licenses
 
