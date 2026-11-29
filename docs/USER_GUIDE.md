@@ -164,23 +164,20 @@ when comparing looks.
 
 ## Save your choice
 
-After loading a preset, open **Quick Menu → Shaders**:
+With the game running and your preset loaded, open **Quick Menu → Shaders**.
 
 1. Make any changes under **Shader Parameters**.
-2. Open **Manage Presets** and turn **Simple Presets** on.
-3. Choose **Save Core Preset** to use this look with Gearcoleco.
+2. Open **Manage Presets** in RetroArch 1.22.2 or **Save Preset** in 1.21.0.
+   Turn **Simple Presets** on.
+3. Choose **Save Core Preset** to use the look with Gearcoleco. To use a
+   different look for one game, load that game and the desired look, then
+   choose **Save Game Preset** in the same menu.
 
-For a different look in one game, load that game and the desired shader, then
-choose **Manage Presets → Save Game Preset**.
-
-Automatic presets load in this order of priority: **Game → Content Directory →
-Core → Global**. If a game or folder keeps loading a different look, open **Manage
-Presets** while that game is running. **Remove Game Preset** and **Remove Content
-Directory Preset** appear when the corresponding override exists. Remove only
-the override you no longer want.
-
-RetroArch 1.21 uses separate **Save Preset** and **Remove Preset** menus for these
-actions. RetroArch 1.22.2 groups them under **Manage Presets**.
+RetroArch checks for a **Game** preset first, followed by **Content Directory**,
+**Core** and **Global**. If a game keeps loading a different look, open **Manage Presets**
+in 1.22.2 or **Remove Preset** in 1.21.0 while the game is running.
+**Remove Game Preset** and **Remove Content Directory Preset** appear when the
+corresponding override exists. Remove only the override you no longer want.
 
 Save again after making further parameter changes.
 
@@ -216,26 +213,31 @@ additional shader scaling.
 ## Update an existing installation
 
 1. Back up edited pack files and saved OptiShaders presets at every scope you use.
-   Automatic presets normally live in RetroArch's configuration directory. **Save
-   Preset As** normally uses the configured **Video Shader** directory. See
+   Automatic presets normally live in RetroArch's configuration directory. Presets
+   saved with **Save Preset As** (1.22.2) or **Save Shader Preset As** (1.21.0)
+   normally use the configured **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
 2. Download and extract the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
-3. For each saved OptiShaders look, load the matching preset from the new folder,
-   reapply your parameter changes, turn **Simple Presets** on, and save at its
-   original scope: **Core**, **Content Directory**, **Game** or **Global**.
-   Review any [custom shader-chain edits](#save-your-choice) separately.
-4. Reload the affected games and check that their saved looks load correctly
-   before removing an older installation.
+3. Restore each look according to the changes you made.
+   - If you **edited shader passes or their order**, keep the backed-up full
+     preset. Load the matching updated preset and use the backup as a reference
+     to rebuild your custom chain and parameters. Check the stage paths and test
+     the result before replacing a saved preset.
+   - If you **kept the supplied shader chain**, load the matching updated preset,
+     reapply any parameter changes, and turn **Simple Presets** on.
+4. [Save each look](#save-your-choice) with the same **Global**, **Core**,
+   **Content Directory** or **Game** scope that it had before. Reload the affected games and verify the
+   saved looks before removing the older installation.
 
 **Update Slang Shaders** refreshes the shared collection. The v0.9.2 pack supplies
 `shaders/optishaders-guest-deconvergence-ntsc.slang`, which fixes Glow and the
 right edge of the image. Older full presets can retain old shader paths or omit
 the field and RF-noise counter settings until you update those presets.
 
-Saved presets can refer to the original files by path. If you rename or move
-the pack, load a preset from its new location and save it again.
+Saved presets refer to shader files by path. If you move the pack, follow steps
+3–4 using the new location.
 
 When moving or backing up RetroArch, keep the pack, shared shader collection,
 and saved presets together.
@@ -247,7 +249,7 @@ and saved presets together.
 | A `.slangp` preset is missing from the file picker | [Choose a Slang-compatible video driver](#set-the-video-driver), then restart RetroArch. |
 | A preset reports a missing shader or lookup image (LUT) | [Update the shared Slang shaders](#install-the-shared-shaders) and check the [folder layout](#install). Keep all files in `OptiShaders/shaders/` together. |
 | Gearcoleco will not start the game | Test with shaders disabled. Check `colecovision.rom` and the configured **System/BIOS** directory. |
-| A saved preset fails after an update or move | Load a supplied preset from its new location and save it again. |
+| A saved preset fails after an update or move | Use the [update steps](#update-an-existing-installation) for your saved look. If you edited the shader chain, keep its backed-up full preset while rebuilding it. |
 | A saved preset stalls when a game starts, but loads manually | Try an [automatic shader delay](#saved-preset-stalls-at-startup). |
 | One game or folder uses the wrong look | Check its saved game or content-directory preset; either can override the core preset. See [saving and overrides](#save-your-choice). |
 | The picture is stretched or sized incorrectly | Check the [core and display settings](#set-up-the-core-and-display) and choose the folder matching your output resolution. |
