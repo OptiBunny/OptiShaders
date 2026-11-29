@@ -4,7 +4,7 @@ CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcole
 
 **v0.9.2 · 63 presets · 9 looks · 720p to 4K**
 
-Download the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip), then follow the [installation guide](docs/USER_GUIDE.md#install).
+[**Download v0.9.2 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
 
 ## Changes since v0.9.1
 
@@ -15,8 +15,6 @@ Download the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders
   width. Fractional settings retain their previous split position.
 
 All 63 presets retain their supplied settings.
-
-For an existing installation, follow the [update steps](docs/USER_GUIDE.md#update-an-existing-installation).
 
 ## Quick start
 
