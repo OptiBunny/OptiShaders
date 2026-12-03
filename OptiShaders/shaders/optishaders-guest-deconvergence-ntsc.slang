@@ -24,6 +24,8 @@
    
 */
 
+// OptiShaders modification, 2026-12-03: keep three-row slots evenly spaced.
+
 // OptiShaders modification, 2026-11-27: keep Glow independent of Bloom during
 // deconvergence and show every column at the full original-image setting.
 
@@ -545,7 +547,7 @@ float SlotMask(vec2 pos, float m, float swidth)
 	pos.y = floor(pos.y/slotms);
 	float mlen = swidth*2.0;
 	float px = floor(mod(pos.x, 0.99999*mlen));
-	float py = floor(fract(pos.y/(2.0*double_slot))*2.0*double_slot);
+	float py = floor(mod(pos.y, 2.0 * double_slot));
 	float slot_dark = mix(1.0-slotmask1, 1.0-slotmask, m);
 	float slot = 1.0;
 	if (py == 0.0 && px < swidth) slot = slot_dark; else
