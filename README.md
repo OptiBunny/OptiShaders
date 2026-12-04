@@ -4,26 +4,13 @@ CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcole
 
 **v0.9.2 · 63 presets · 9 looks · 720p to 4K**
 
-Download the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip), then follow the [installation guide](docs/USER_GUIDE.md#install).
-
-## Changes since v0.9.1
-
-- Fixed colour bleeding from **Bloom** into **Glow** when a colour-channel offset
-  is active and **Deconvergence Strength** is below **1.0**.
-- Fixed a thin processed strip at the right edge at high resolutions. **Show
-  Original Image** at **1.0 (100%)** now shows the original image across the full
-  width. Fractional settings retain their previous split position.
-
-All 63 presets retain their supplied settings.
-
-For an existing installation, follow the [update steps](docs/USER_GUIDE.md#update-an-existing-installation).
+[**Download v0.9.2 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
 
 ## Quick start
 
-You need **RetroArch with a Slang-compatible video driver**, **Gearcoleco**,
-the **ColecoVision BIOS**, a game, and **RetroArch's Slang shader collection**.
-See [prerequisites and setup](docs/USER_GUIDE.md#prerequisites) if these are
-not already installed.
+You need RetroArch with a Slang-compatible video driver, the Gearcoleco core,
+the ColecoVision BIOS, a game and the Slang shader collection.
+[Set up these prerequisites](docs/USER_GUIDE.md#prerequisites).
 
 1. Download and extract **`OptiShaders-ColecoVision-Gearcoleco.zip`**.
 2. In RetroArch, run **Main Menu → Online Updater → Update Slang Shaders**.
@@ -35,8 +22,9 @@ not already installed.
 5. Open **Quick Menu → Shaders**, turn **Video Shaders** on, and choose
    **Load Preset**. Pick a preset from the folder matching your
    [output resolution](docs/USER_GUIDE.md#choose-a-preset).
-6. Open **Manage Presets**, turn **Simple Presets** on, then choose **Save Core Preset**
-   to use that look with Gearcoleco. See [saving and game overrides](docs/USER_GUIDE.md#save-your-choice).
+6. Open **Manage Presets** (RetroArch 1.22.2) or **Save Preset** (1.21.0).
+   Turn **Simple Presets** on and choose **Save Core Preset** to use this look
+   with Gearcoleco. See [saving by core, folder or game](docs/USER_GUIDE.md#save-your-choice).
 
 ## Choose your look
 
@@ -46,8 +34,13 @@ Badly Adjusted, RGB 100, and Composite 100**.
 Choose from **720p**, **1080p**, **1440p**, or **4K** presets, with **Flat** and
 **Curved** versions at 1080p and above. Signal effects target NTSC.
 
-The [user guide](docs/USER_GUIDE.md) covers preset choices, shader adjustments,
-updates, and troubleshooting.
+[Compare all nine looks](docs/USER_GUIDE.md#choose-a-preset) in the user guide.
+
+## Changes since v0.9.1
+
+v0.9.2 fixes colour bleed from Bloom into Glow and a thin strip at the right edge
+of the original image. Preset settings are unchanged. See the
+[v0.9.2 release notes](docs/USER_GUIDE.md#whats-new-in-v092) for the affected settings.
 
 ## Credits and licenses
 
@@ -57,9 +50,7 @@ CRT shaders by guest(r), Dr. Venom, and contributors from
 [libretro's Slang collection](https://github.com/libretro/slang-shaders).
 
 OptiShaders includes its presets and five shader stages: two custom signal
-stages and modified Guest horizontal-filter, scanline and deconvergence stages. RetroArch,
-Gearcoleco, the BIOS, games, and the remaining shared Slang shaders are installed
-separately.
+stages and modified Guest horizontal-filter, scanline and deconvergence stages.
 
 Keep the supplied license notices with the pack:
 
