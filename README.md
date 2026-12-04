@@ -24,7 +24,7 @@ the ColecoVision BIOS, a game and the Slang shader collection.
    [output resolution](docs/USER_GUIDE.md#choose-a-preset).
 6. Open **Manage Presets** (RetroArch 1.22.2) or **Save Preset** (1.21.0).
    Turn **Simple Presets** on and choose **Save Core Preset** to use this look
-   with Gearcoleco. See [saving and game overrides](docs/USER_GUIDE.md#save-your-choice).
+   with Gearcoleco. See [saving by core, folder or game](docs/USER_GUIDE.md#save-your-choice).
 
 ## Choose your look
 

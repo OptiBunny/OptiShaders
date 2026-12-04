@@ -169,9 +169,17 @@ With the game running and your preset loaded, open **Quick Menu → Shaders**.
 1. Make any changes under **Shader Parameters**.
 2. Open **Manage Presets** in RetroArch 1.22.2 or **Save Preset** in 1.21.0.
    Turn **Simple Presets** on.
-3. Choose **Save Core Preset** to use the look with Gearcoleco. To use a
-   different look for one game, load that game and the desired look, then
-   choose **Save Game Preset** in the same menu.
+3. Choose where RetroArch should load this look automatically.
+   - **Save Core Preset** applies it to every game using Gearcoleco.
+   - **Save Content Directory Preset** applies it to games in the current folder
+     using Gearcoleco. For example, if you keep ColecoVision and ADAM games in
+     separate folders, load a game directly from `ColecoVision/` before saving.
+   - **Save Game Preset** applies it to the game you have loaded.
+
+RetroArch identifies a content directory by its final folder name. If both
+`ColecoVision/Games/` and `ADAM/Games/` contain games loaded with Gearcoleco,
+both use the folder preset named `Games`. Use distinct folder names for separate
+folder presets, or save a game preset for individual exceptions.
 
 RetroArch checks for a **Game** preset first, followed by **Content Directory**,
 **Core** and **Global**. If a game keeps loading a different look, open **Manage Presets**
