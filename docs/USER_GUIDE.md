@@ -181,8 +181,8 @@ RetroArch identifies a content directory by its final folder name. If both
 both use the folder preset named `Games`. Use distinct folder names for separate
 folder presets, or save a game preset for individual exceptions.
 
-RetroArch checks for a **Game** preset first, followed by **Content Directory**,
-**Core** and **Global**. If a game keeps loading a different look, open **Manage Presets**
+Within each preset storage location, RetroArch checks **Game**, **Content Directory**,
+**Core**, then **Global**. It uses the first match. If a game keeps loading a different look, open **Manage Presets**
 in 1.22.2 or **Remove Preset** in 1.21.0 while the game is running.
 **Remove Game Preset** and **Remove Content Directory Preset** appear when the
 corresponding override exists. Remove only the override you no longer want.
