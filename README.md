@@ -2,9 +2,9 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.2 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.3 · 63 presets · 9 looks · 720p to 4K**
 
-[**Download v0.9.2 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
+[**Download v0.9.3 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.3/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
 
 ## Quick start
 
@@ -36,11 +36,11 @@ Choose from **720p**, **1080p**, **1440p**, or **4K** presets, with **Flat** and
 
 [Compare all nine looks](docs/USER_GUIDE.md#choose-a-preset) in the user guide.
 
-## Changes since v0.9.1
+## Changes since v0.9.2
 
-v0.9.2 fixes colour bleed from Bloom into Glow and a thin strip at the right edge
-of the original image. Preset settings are unchanged. See the
-[v0.9.2 release notes](docs/USER_GUIDE.md#whats-new-in-v092) for the affected settings.
+v0.9.3 fixes uneven stripes at slot-mask height **3** and a hue shift in solid
+colours at NTSC speedup **3**. Both settings are optional. See the
+[v0.9.3 release notes](docs/USER_GUIDE.md#whats-new-in-v093) for details.
 
 ## Credits and licenses
 
@@ -60,8 +60,8 @@ Keep the supplied license notices with the pack:
 
 ## Download checksum
 
-The release download and the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.2/downloads/OptiShaders-ColecoVision-Gearcoleco.zip) share this SHA-256:
+The release download and the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.3/downloads/OptiShaders-ColecoVision-Gearcoleco.zip) share this SHA-256:
 
 ```text
-978e2199f99bdf912fccac6348395acfded11bdd54fb94b2c75b449e28451254
+10448ae6b65375d629e95b3ba44f634b52e9145ade8db2d8b7e105940d3f81cf
 ```
