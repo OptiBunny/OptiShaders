@@ -96,5 +96,11 @@ void main()
     float luma = params.ntsc_bright * y + params.cust_fringing * (i * c + q * s);
     float chroma_i = params.cust_artifacting * y * c + 2.0 * params.ntsc_sat * i * c * c;
     float chroma_q = params.cust_artifacting * y * s + 2.0 * params.ntsc_sat * q * s * s;
+    // At speedup 3 the doubled carrier aliases to DC. Use its cycle mean
+    // for both chroma axes so a solid color keeps its hue at every phase.
+    if (params.speedup == 3.0) {
+        chroma_i = params.cust_artifacting * y * c + params.ntsc_sat * i;
+        chroma_q = params.cust_artifacting * y * s + params.ntsc_sat * q;
+    }
     FragColor = vec4(luma, chroma_i, chroma_q, y);
 }
