@@ -2,13 +2,14 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.2 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.3 · 63 presets · 9 looks · 720p to 4K**
 
-[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip)
+[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.3/OptiShaders-ColecoVision-Gearcoleco.zip)
 · [First-time setup](#prerequisites)
 · [Choose a preset](#choose-a-preset)
 · [Update an existing installation](#update-an-existing-installation)
 · [Troubleshooting](#troubleshooting)
+· [What's new in v0.9.3](#whats-new-in-v093)
 
 ## Prerequisites
 
@@ -225,7 +226,7 @@ additional shader scaling.
    and folder. Automatic presets normally live in RetroArch's configuration
    directory, and named presets normally use the **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
-2. Download and extract the [v0.9.2 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.2/OptiShaders-ColecoVision-Gearcoleco.zip).
+2. Download and extract the [v0.9.3 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.3/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
 3. Restore each look according to the changes you made.
@@ -245,10 +246,12 @@ additional shader scaling.
      Load Preset** and select that file to check it.
    Keep the backup until you have verified the restored look.
 
-**Update Slang Shaders** refreshes the shared collection. The v0.9.2 pack supplies
-`shaders/optishaders-guest-deconvergence-ntsc.slang`, which fixes Glow and the
-right edge of the image. Older full presets can retain old shader paths or omit
-the field and RF-noise counter settings until you update those presets.
+**Update Slang Shaders** refreshes the shared collection. Install the OptiShaders
+ZIP to get the corrected slot-mask and NTSC stages. Their filenames in the pack
+are `shaders/optishaders-guest-deconvergence-ntsc.slang` and
+`shaders/optishaders-colecovision-ntsc-pass1.slang`. Older full presets can
+retain old shader paths or omit the field and RF-noise counter settings until
+you update those presets.
 
 Saved presets refer to shader files by path. If you move the pack, follow steps
 3–4 using the new location.
@@ -292,7 +295,23 @@ automatically, try a short delay:
 
 This can give the core time to initialize before RetroArch applies the saved shader.
 
-## What's new in v0.9.2
+## What's new in v0.9.3
+
+- When the slot mask is enabled, **Slot Mask Height** at **3** now spaces its
+  dark rows evenly. An extra dark row could appear on some renderers.
+- When the NTSC encoder is active, solid colours keep their hue with
+  **Speedup w. higher Internal Res.** set to **3**.
+
+The 63 supplied presets leave the slot mask off. Presets that use the NTSC
+encoder use speedup **1**. Both fixes apply when you change those settings.
+
+Open a supplied `.slangp` file in a text editor to check which version you installed.
+Presets from [the v0.9.3 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.3) begin with
+`# OptiShaders ColecoVision v0.9.3;`.
+
+## Changes in earlier releases
+
+### What's new in v0.9.2
 
 - Fixed colour bleeding from **Bloom** into **Glow** when a colour-channel offset
   is active and **Deconvergence Strength** is below **1.0**.
@@ -300,13 +319,7 @@ This can give the core time to initialize before RetroArch applies the saved sha
   Original Image** at **1.0 (100%)** now shows the original image across the full
   width. Fractional settings retain their previous split position.
 
-All 63 presets retain their supplied settings.
-
-Open a supplied `.slangp` file in a text editor to check which version you installed.
-Presets from [the v0.9.2 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.2) begin with
-`# OptiShaders ColecoVision v0.9.2;`.
-
-## Changes in earlier releases
+### v0.9.1 and earlier
 
 - Keeps **NTSC RF Noise** active when the frame counter becomes large. The RF
   look enables this noise by default; the same correction applies when you
