@@ -2,14 +2,14 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.3 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.4 · 63 presets · 9 looks · 720p to 4K**
 
-[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.3/OptiShaders-ColecoVision-Gearcoleco.zip)
+[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.4/OptiShaders-ColecoVision-Gearcoleco.zip)
 · [First-time setup](#prerequisites)
 · [Choose a preset](#choose-a-preset)
 · [Update an existing installation](#update-an-existing-installation)
 · [Troubleshooting](#troubleshooting)
-· [What's new in v0.9.3](#whats-new-in-v093)
+· [What's new in v0.9.4](#whats-new-in-v094)
 
 ## Prerequisites
 
@@ -226,7 +226,7 @@ additional shader scaling.
    and folder. Automatic presets normally live in RetroArch's configuration
    directory, and named presets normally use the **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
-2. Download and extract the [v0.9.3 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.3/OptiShaders-ColecoVision-Gearcoleco.zip).
+2. Download and extract the [v0.9.4 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.4/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
 3. Restore each look according to the changes you made.
@@ -247,11 +247,10 @@ additional shader scaling.
    Keep the backup until you have verified the restored look.
 
 **Update Slang Shaders** refreshes the shared collection. Install the OptiShaders
-ZIP to get the corrected slot-mask and NTSC stages. Their filenames in the pack
-are `shaders/optishaders-guest-deconvergence-ntsc.slang` and
-`shaders/optishaders-colecovision-ntsc-pass1.slang`. Older full presets can
-retain old shader paths or omit the field and RF-noise counter settings until
-you update those presets.
+ZIP to get the startup fix in `shaders/optishaders-guest-ntsc-pass1.slang`.
+For a custom full preset, check that its horizontal filter points to that file
+inside `OptiShaders/`. Older full presets can also retain earlier slot-mask or
+NTSC stage paths, or omit the field and RF-noise counter settings.
 
 Saved presets refer to shader files by path. If you move the pack, follow steps
 3–4 using the new location.
@@ -267,7 +266,7 @@ and saved presets together.
 | A preset reports a missing shader or lookup image (LUT) | [Update the shared Slang shaders](#install-the-shared-shaders) and check the [folder layout](#install). Keep all files in `OptiShaders/shaders/` together. |
 | Gearcoleco will not start the game | Test with shaders disabled. Check `colecovision.rom` and the configured **System/BIOS** directory. |
 | A saved preset fails after an update or move | Use the [update steps](#update-an-existing-installation) for your saved look. If you edited the shader chain, keep its backed-up full preset while rebuilding it. |
-| A saved preset stalls when a game starts, but loads manually | Try an [automatic shader delay](#saved-preset-stalls-at-startup). |
+| A saved preset stalls when a game starts, but loads manually | Check the [installed horizontal filter and automatic shader delay](#saved-preset-stalls-at-startup). |
 | One game or folder uses the wrong look | Check its saved game or content-directory preset; either can override the core preset. See [saving and overrides](#save-your-choice). |
 | The picture is stretched or sized incorrectly | Check the [core and display settings](#set-up-the-core-and-display) and choose the folder matching your output resolution. |
 | There are borders above and below the image at 1080p | This is expected with the recommended **Underscale** setting: the 240-line source fits at 960 pixels high. |
@@ -285,8 +284,11 @@ For missing-file errors, shared dependencies belong under
 
 ### Saved preset stalls at startup
 
-If a preset works when loaded after the game starts but stalls when loaded
-automatically, try a short delay:
+If a preset loads manually but stalls when a game starts, first check that the
+saved preset uses the v0.9.4 horizontal filter. See the [update steps](#update-an-existing-installation).
+If you set a delay to work around this stall, you can try **0 ms** again after updating.
+
+If you still see a stall, try the 100 ms workaround in RetroArch.
 
 1. Start RetroArch without loading a game.
 2. Enable **Settings → User Interface → Show Advanced Settings**.
@@ -295,7 +297,19 @@ automatically, try a short delay:
 
 This can give the core time to initialize before RetroArch applies the saved shader.
 
-## What's new in v0.9.3
+## What's new in v0.9.4
+
+- Fixed a startup stall in RetroArch 1.22.2 when **Auto-Shader Delay** is
+  **0 ms** and a saved preset loads before Gearcoleco reports the picture width.
+  The shader now skips horizontal filtering until the core supplies a nonzero width.
+
+Open a supplied `.slangp` file in a text editor to check which version you installed.
+Presets from [the v0.9.4 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.4) begin with
+`# OptiShaders ColecoVision v0.9.4;`.
+
+## Changes in earlier releases
+
+### What's new in v0.9.3
 
 - When the slot mask is enabled, **Slot Mask Height** at **3** now spaces its
   dark rows evenly. An extra dark row could appear on some renderers.
@@ -304,12 +318,6 @@ This can give the core time to initialize before RetroArch applies the saved sha
 
 The 63 supplied presets leave the slot mask off. Presets that use the NTSC
 encoder use speedup **1**. Both fixes apply when you change those settings.
-
-Open a supplied `.slangp` file in a text editor to check which version you installed.
-Presets from [the v0.9.3 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.3) begin with
-`# OptiShaders ColecoVision v0.9.3;`.
-
-## Changes in earlier releases
 
 ### What's new in v0.9.2
 
