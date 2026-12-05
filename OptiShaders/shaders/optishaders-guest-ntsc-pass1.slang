@@ -29,6 +29,8 @@
 // OptiShaders modification, 2026-11-16: avoid an undefined horizontal-filter
 // power when Sharpness Definition (HSHARP) is zero.
 
+// OptiShaders modification, 2026-12-04: skip filtering before the source width is available.
+
 layout(push_constant) uniform Push
 {
 	vec4 SourceSize;
@@ -109,6 +111,12 @@ float gaussian(float x, float xscale)
 
 void main()
 {	
+	if (params.OriginalSize.x == 0.0)
+	{
+		FragColor = vec4(0.0);
+		return;
+	}
+
 	vec2 prescalex = vec2(textureSize(LinearizePass, 0)) / params.OriginalSize.xy;
 
 	vec4 SourceSize = params.OriginalSize * vec4(prescalex.x, prescalex.y, 1.0/prescalex.x, 1.0/prescalex.y);
