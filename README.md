@@ -13,6 +13,8 @@ the ColecoVision BIOS, a game and the Slang shader collection.
 [Set up these prerequisites](docs/USER_GUIDE.md#prerequisites).
 
 1. Download and extract **`OptiShaders-ColecoVision-Gearcoleco.zip`**.
+   On the release page, look for that filename under **Assets**. GitHub's
+   **Source code** archives and **Code → Download ZIP** contain the repository.
 2. In RetroArch, run **Main Menu → Online Updater → Update Slang Shaders**.
    If the updater is unavailable, use the [manual installation steps](docs/USER_GUIDE.md#install-the-shared-shaders).
 3. Copy the **`OptiShaders`** folder from the ZIP into `shaders_slang/`, alongside
