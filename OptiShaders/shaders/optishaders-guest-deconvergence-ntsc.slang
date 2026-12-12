@@ -395,7 +395,8 @@ vec3 Mask(vec2 pos, float mx, float mb)
 	// Stretched VGA style shadow mask (same as prior shaders).
 	else if (shadowMask == 3.0)
 	{
-		pos.x += pos.y*3.0;
+		// Horizontal zoom can supply a fractional row. Stagger whole mask rows.
+		pos.x += floor(pos.y)*3.0;
 		pos.x  = fract(pos.x/6.0);
 
 		if      (pos.x < 0.3) mask.r = maskLight;
