@@ -31,6 +31,8 @@
 
 // OptiShaders modification, 2026-12-04: skip filtering before the source width is available.
 
+// OptiShaders modification, 2026-12-12: stabilize cancelling horizontal weights.
+
 layout(push_constant) uniform Push
 {
 	vec4 SourceSize;
@@ -131,6 +133,7 @@ void main()
 	float w = 0.0;
 	float swsum = 0.0;
 	float wsum = 0.0;
+	float sumAbs = 0.0;
 	vec3 pixel;
 	vec3 cmax = 0.0.xxx;
 	vec3 cmin = 1.0.xxx;
@@ -177,18 +180,26 @@ void main()
 		}
 		color = color + w * pixel;
 		wsum  = wsum + w;
+		sumAbs += abs(w);
 
 		n = n + 1.0;
 			
 	} while (n <= LOOPSIZE);
 
-	// A normalized filter is undefined when either accumulated denominator is zero.
-	// Reconstruct the source bilinearly in that case, with matching peak-RGB alpha.
-	if (wsum == 0.0 || swsum == 0.0)
+	// Signed taps can nearly cancel even on a flat grey edge. Measure the
+	// possible gain relative to the tap magnitudes, independent of scale.
+	// Fade to bilinear between 4x and 8x gain, before dividing by tiny sums.
+	float net = abs(wsum);
+	vec4 fallback = vec4(0.0);
+	if (net <= 0.25 * sumAbs || swsum == 0.0)
 	{
-		vec3 fallback = clamp(textureLod(LinearizePass, vTexCoord, 0.0).rgb, 0.0, 1.0);
-		FragColor = vec4(fallback, max(max(fallback.r, fallback.g), fallback.b));
-		return;
+		vec3 rgb = clamp(textureLod(LinearizePass, vTexCoord, 0.0).rgb, 0.0, 1.0);
+		fallback = vec4(rgb, max(max(rgb.r, rgb.g), rgb.b));
+		if (net <= 0.125 * sumAbs || swsum == 0.0)
+		{
+			FragColor = fallback;
+			return;
+		}
 	}
 
 	color = color / wsum;
@@ -199,4 +210,6 @@ void main()
 	scolor = clamp(mix(max(max(color.r, color.g),color.b), scolor, spike), 0.0, 1.0);
 	
 	FragColor = vec4(color, scolor);
+	if (net < 0.25 * sumAbs)
+		FragColor = mix(fallback, FragColor, smoothstep(0.125, 0.25, net / sumAbs));
 } 
