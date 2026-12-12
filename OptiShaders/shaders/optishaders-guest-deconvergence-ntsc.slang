@@ -24,8 +24,8 @@
    
 */
 
-// OptiShaders modification, 2026-12-12: reverse red and blue on the six-column
-// RGB mask (13). Preserve the channel order used by the other mask designs.
+// OptiShaders modification, 2026-12-12: reverse red and blue for BGR on
+// masks 10-14. Keep the gaps and overlapping stripes in the same columns.
 
 // OptiShaders modification, 2026-12-03: keep three-row slots evenly spaced.
 
@@ -536,7 +536,7 @@ vec3 Mask(vec2 pos, float mx, float mb)
 		mask = clamp(mix( mix(one, mask, mcut), mix(one, mask, maskstr), mx), 0.0, 1.0);
 	} 
 	
-	if (mask_layout > 0.5) mask = shadowMask == 13.0 ? mask.bgr : mask.rbg;
+	if (mask_layout > 0.5) mask = shadowMask >= 10.0 ? mask.bgr : mask.rbg;
 	float maskmin = min(min(mask.r,mask.g),mask.b);
 	return (mask - maskmin) * (1.0 + (maskboost-1.0)*mb) + maskmin;
 }
