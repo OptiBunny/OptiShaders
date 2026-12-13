@@ -1,4 +1,9 @@
 # OptiShaders ColecoVision v0.9.5; preset using RetroArch shared Slang shaders.
+# Based on Retro Crisis GDV-NTSC by RetroCrisis.
+# https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC
+# Modified by OptiBunny for ColecoVision with Gearcoleco. Revision dated 2026-12-13.
+# This modified preset is licensed under the GNU General Public License, version 3.
+# See ../licenses/RetroCrisis-GPL-3.0.txt for terms and the warranty disclaimer.
 shaders = "18"
 shader0 = "../../crt/shaders/guest/advanced/stock.slang"
 alias0 = ""
