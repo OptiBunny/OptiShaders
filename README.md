@@ -2,9 +2,9 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.4 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.5 · 63 presets · 9 looks · 720p to 4K**
 
-[**Download v0.9.4 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.4/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
+[**Download v0.9.5 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
 
 ## Quick start
 
@@ -38,11 +38,12 @@ Choose from **720p**, **1080p**, **1440p**, or **4K** presets, with **Flat** and
 
 [Compare all nine looks](docs/USER_GUIDE.md#choose-a-preset) in the user guide.
 
-## Changes since v0.9.3
+## Changes since v0.9.4
 
-v0.9.4 fixes a startup stall that could occur when RetroArch loaded a saved
-preset before Gearcoleco reported the picture width. See the
-[v0.9.4 release notes](docs/USER_GUIDE.md#whats-new-in-v094).
+v0.9.5 fixes bright or dark stripes at certain horizontal blur settings,
+corrects the BGR stripe order for CRT masks 10–14 and keeps mask 3 aligned
+under zoom. All 63 presets retain their settings.
+[See what changed](docs/USER_GUIDE.md#whats-new-in-v095).
 
 ## Credits and licenses
 
@@ -62,8 +63,8 @@ Keep the supplied license notices with the pack:
 
 ## Download checksum
 
-The release download and the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.4/downloads/OptiShaders-ColecoVision-Gearcoleco.zip) share this SHA-256:
+Use this SHA-256 to check the downloaded ZIP or the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.5/downloads/OptiShaders-ColecoVision-Gearcoleco.zip).
 
 ```text
-561e77671b2ae1584186af07c79a765ed36dfe740070520128eb09c4f085fd23
+c18d0c7668e494e41f194b891d5a8f562cf217c7adb76406c1881f1812debabe
 ```

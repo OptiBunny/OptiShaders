@@ -2,14 +2,14 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.4 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.5 · 63 presets · 9 looks · 720p to 4K**
 
-[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.4/OptiShaders-ColecoVision-Gearcoleco.zip)
+[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip)
 · [First-time setup](#prerequisites)
 · [Choose a preset](#choose-a-preset)
 · [Update an existing installation](#update-an-existing-installation)
 · [Troubleshooting](#troubleshooting)
-· [What's new in v0.9.4](#whats-new-in-v094)
+· [What's new in v0.9.5](#whats-new-in-v095)
 
 ## Prerequisites
 
@@ -56,7 +56,11 @@ For more about RetroArch's shader setup, see the
 
 For a first installation, complete the [prerequisites](#prerequisites) before copying the pack.
 
-1. Download and extract **`OptiShaders-ColecoVision-Gearcoleco.zip`**.
+1. Extract the [OptiShaders preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip).
+   On the release page, choose **`OptiShaders-ColecoVision-Gearcoleco.zip`**
+   under **Assets**. GitHub's **Source code** archives contain a snapshot of
+   the repository. The **Code → Download ZIP** step above applies only to
+   the separate Slang collection.
 2. Find your shader location under **Settings → Directory → Video Shader**.
    Open the Slang collection folder containing `crt/`, usually named `shaders_slang/`.
 3. Copy the **`OptiShaders`** folder from the ZIP into that folder, alongside `crt/`.
@@ -226,7 +230,7 @@ additional shader scaling.
    and folder. Automatic presets normally live in RetroArch's configuration
    directory, and named presets normally use the **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
-2. Download and extract the [v0.9.4 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.4/OptiShaders-ColecoVision-Gearcoleco.zip).
+2. Download and extract the [v0.9.5 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
 3. Restore each look according to the changes you made.
@@ -246,11 +250,15 @@ additional shader scaling.
      Load Preset** and select that file to check it.
    Keep the backup until you have verified the restored look.
 
-**Update Slang Shaders** refreshes the shared collection. Install the OptiShaders
-ZIP to get the startup fix in `shaders/optishaders-guest-ntsc-pass1.slang`.
-For a custom full preset, check that its horizontal filter points to that file
-inside `OptiShaders/`. Older full presets can also retain earlier slot-mask or
-NTSC stage paths, or omit the field and RF-noise counter settings.
+**Update Slang Shaders** refreshes the shared collection. Install the full
+OptiShaders ZIP to update the bundled shaders too. If you use a custom full
+preset, check these two paths inside the installed `OptiShaders/` folder.
+
+- The horizontal filter uses `shaders/optishaders-guest-ntsc-pass1.slang`.
+- The CRT mask uses `shaders/optishaders-guest-deconvergence-ntsc.slang`.
+
+Older full presets can also retain earlier NTSC stage paths or omit the field
+and RF noise counter settings.
 
 Saved presets refer to shader files by path. If you move the pack, follow steps
 3–4 using the new location.
@@ -263,7 +271,8 @@ and saved presets together.
 | Problem | What to check |
 | --- | --- |
 | A `.slangp` preset is missing from the file picker | [Choose a Slang-compatible video driver](#set-the-video-driver), then restart RetroArch. |
-| A preset reports a missing shader or lookup image (LUT) | [Update the shared Slang shaders](#install-the-shared-shaders) and check the [folder layout](#install). Keep all files in `OptiShaders/shaders/` together. |
+| A file under `OptiShaders/shaders/` is missing | [Restore the pack](#update-an-existing-installation) from the OptiShaders ZIP. RetroArch's updater cannot replace these five files. |
+| A file under `crt/` or a lookup image (LUT) is missing | [Update the shared Slang shaders](#install-the-shared-shaders) and check the [folder layout](#install). |
 | Gearcoleco will not start the game | Test with shaders disabled. Check `colecovision.rom` and the configured **System/BIOS** directory. |
 | A saved preset fails after an update or move | Use the [update steps](#update-an-existing-installation) for your saved look. If you edited the shader chain, keep its backed-up full preset while rebuilding it. |
 | A saved preset stalls when a game starts, but loads manually | Check the [installed horizontal filter and automatic shader delay](#saved-preset-stalls-at-startup). |
@@ -272,7 +281,12 @@ and saved presets together.
 | There are borders above and below the image at 1080p | This is expected with the recommended **Underscale** setting: the 240-line source fits at 960 pixels high. |
 | Moving objects leave an afterglow you want to turn off | Set **Afterglow Strength** to **0**, then save the preset. |
 
-For missing-file errors, shared dependencies belong under
+If only a saved preset fails, load the matching supplied preset directly from
+`OptiShaders/` before changing any overrides. If it loads, [check the saved
+preset's paths](#update-an-existing-installation). If both fail, check which
+folder contains the missing file.
+
+Shared dependencies belong under
 `crt/shaders/guest/advanced/` and `crt/shaders/guest/hd/`, with lookup images in
 `advanced/lut/`. The included stages are:
 
@@ -285,7 +299,7 @@ For missing-file errors, shared dependencies belong under
 ### Saved preset stalls at startup
 
 If a preset loads manually but stalls when a game starts, first check that the
-saved preset uses the v0.9.4 horizontal filter. See the [update steps](#update-an-existing-installation).
+saved preset uses the v0.9.5 horizontal filter. See the [update steps](#update-an-existing-installation).
 If you set a delay to work around this stall, you can try **0 ms** again after updating.
 
 If you still see a stall, try the 100 ms workaround in RetroArch.
@@ -297,17 +311,36 @@ If you still see a stall, try the 100 ms workaround in RetroArch.
 
 This can give the core time to initialize before RetroArch applies the saved shader.
 
-## What's new in v0.9.4
+## What's new in v0.9.5
+
+- **Horizontal Blur Sigma.** Some settings could turn a small change in grey
+  into a bright or dark stripe. The horizontal filter now keeps those
+  transitions smooth when its weights nearly cancel.
+- **BGR stripes.** With **CRT Mask** set to **10–14**, choosing **BGR** in
+  **Mask Layout** now swaps the red and blue stripes while keeping green in
+  place.
+- **CRT Mask Zoom.** With **CRT Mask** set to **3**, the colour pattern now
+  stays aligned across each row as you change the zoom. At **CRT Mask Size**
+  **1**, a zoomed pattern may shift by one mask column to restore alignment.
+
+All 63 supplied presets keep their settings. They use **Horizontal Blur Sigma**
+**0.8** and **RGB** layout. None selects mask 3. If you have saved your own
+settings, see [how to update](#update-an-existing-installation) before replacing
+any files.
+
+To check the preset version, open a supplied `.slangp` file in a text editor.
+Its first line starts with `# OptiShaders ColecoVision v0.9.5;`. The header
+identifies the preset only. To check for a partial update, compare both
+[shader files listed in the update steps](#update-an-existing-installation)
+with the matching files from a freshly extracted ZIP.
+
+## Changes in earlier releases
+
+### What's new in v0.9.4
 
 - Fixed a startup stall in RetroArch 1.22.2 when **Auto-Shader Delay** is
   **0 ms** and a saved preset loads before Gearcoleco reports the picture width.
   The shader now skips horizontal filtering until the core supplies a nonzero width.
-
-Open a supplied `.slangp` file in a text editor to check which version you installed.
-Presets from [the v0.9.4 release](https://github.com/OptiBunny/OptiShaders/releases/tag/v0.9.4) begin with
-`# OptiShaders ColecoVision v0.9.4;`.
-
-## Changes in earlier releases
 
 ### What's new in v0.9.3
 
