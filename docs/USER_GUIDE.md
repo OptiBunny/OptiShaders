@@ -420,10 +420,13 @@ existing installation, follow the [update steps](#update-an-existing-installatio
 
 ## Credits and licenses
 
-Presets are adapted from
-[RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC). Shared CRT
-shaders are by guest(r), Dr. Venom, and contributors, distributed through
-[libretro's Slang collection](https://github.com/libretro/slang-shaders).
+OptiBunny adapted
+[Retro Crisis GDV-NTSC by RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)
+for ColecoVision with Gearcoleco. All 63 modified presets in the **2026-12-13**
+revision are licensed under the **GNU General Public License, version 3 (GPLv3)**.
+
+The shared CRT shaders by guest(r), Dr. Venom and contributors come from
+[libretro’s Slang collection](https://github.com/libretro/slang-shaders).
 
 The three bundled Guest stages include OptiShaders changes for scanline
 boundaries, extreme scanline settings, zero horizontal-filter weight sums,
@@ -436,5 +439,5 @@ two custom signal stages use the supplied MIT license.
 Keep the supplied license notices with the pack:
 
 [Custom signal stages — MIT](../OptiShaders/licenses/Coleco-NTSC-MIT.txt) ·
-[RetroCrisis — GPL-3.0](../OptiShaders/licenses/RetroCrisis-GPL-3.0.txt) ·
+[Modified RetroCrisis presets — GPL-3.0](../OptiShaders/licenses/RetroCrisis-GPL-3.0.txt) ·
 [Guest stages — GPL-2.0-or-later](../OptiShaders/licenses/Guest-GPL-2.0.txt)

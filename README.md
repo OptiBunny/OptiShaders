@@ -47,18 +47,22 @@ under zoom. All 63 presets retain their settings.
 
 ## Credits and licenses
 
-Presets are adapted from
-[RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC), with shared
-CRT shaders by guest(r), Dr. Venom, and contributors from
-[libretro's Slang collection](https://github.com/libretro/slang-shaders).
+OptiBunny adapted
+[Retro Crisis GDV-NTSC by RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)
+for ColecoVision with Gearcoleco. All 63 modified presets in the **2026-12-13**
+revision are licensed under the **GNU General Public License, version 3 (GPLv3)**.
+The v0.9.5 ZIP includes the full license text. The dated comments in the
+preset files were added to the source after that release.
 
-OptiShaders includes its presets and five shader stages: two custom signal
-stages and modified Guest horizontal-filter, scanline and deconvergence stages.
+The two custom signal stages use the MIT license. The modified Guest
+horizontal filter, scanline and deconvergence stages retain GPL-2.0-or-later.
+The shared CRT shaders by guest(r), Dr. Venom and contributors come from
+[libretro’s Slang collection](https://github.com/libretro/slang-shaders).
 
 Keep the supplied license notices with the pack:
 
 [Custom signal stages — MIT](OptiShaders/licenses/Coleco-NTSC-MIT.txt) ·
-[RetroCrisis — GPL-3.0](OptiShaders/licenses/RetroCrisis-GPL-3.0.txt) ·
+[Modified RetroCrisis presets — GPL-3.0](OptiShaders/licenses/RetroCrisis-GPL-3.0.txt) ·
 [Guest stages — GPL-2.0-or-later](OptiShaders/licenses/Guest-GPL-2.0.txt)
 
 ## Download checksum
