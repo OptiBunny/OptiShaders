@@ -2,9 +2,9 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.5 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.6 · 63 presets · 9 looks · 720p to 4K**
 
-[**Download v0.9.5 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
+[**Download v0.9.6 (ZIP)**](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip) · [**Quick start**](#quick-start) · [**Update an existing installation**](docs/USER_GUIDE.md#update-an-existing-installation)
 
 ## Quick start
 
@@ -38,12 +38,12 @@ Choose from **720p**, **1080p**, **1440p**, or **4K** presets, with **Flat** and
 
 [Compare all nine looks](docs/USER_GUIDE.md#choose-a-preset) in the user guide.
 
-## Changes since v0.9.4
+## Changes since v0.9.5
 
-v0.9.5 fixes bright or dark stripes at certain horizontal blur settings,
-corrects the BGR stripe order for CRT masks 10–14 and keeps mask 3 aligned
-under zoom. All 63 presets retain their settings.
-[See what changed](docs/USER_GUIDE.md#whats-new-in-v095).
+v0.9.6 smooths edges at high blur settings and keeps the picture steady
+under slowly rolling scanlines. It also corrects row blending at half
+internal resolution with scanlines off. All 63 presets keep their settings.
+[See what changed](docs/USER_GUIDE.md#whats-new-in-v096).
 
 ## Credits and licenses
 
@@ -51,8 +51,8 @@ OptiBunny adapted
 [Retro Crisis GDV-NTSC by RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)
 for ColecoVision with Gearcoleco. All 63 modified presets in the **2026-12-13**
 revision are licensed under the **GNU General Public License, version 3 (GPLv3)**.
-The v0.9.5 ZIP includes the full license text. The dated comments in the
-preset files were added to the source after that release.
+The ZIP includes the full license text and a dated modification notice in
+each preset.
 
 The two custom signal stages use the MIT license. The modified Guest
 horizontal filter, scanline and deconvergence stages retain GPL-2.0-or-later.
@@ -67,8 +67,8 @@ Keep the supplied license notices with the pack:
 
 ## Download checksum
 
-Use this SHA-256 to check the downloaded ZIP or the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.5/downloads/OptiShaders-ColecoVision-Gearcoleco.zip).
+Use this SHA-256 to check the downloaded ZIP or the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.6/downloads/OptiShaders-ColecoVision-Gearcoleco.zip).
 
 ```text
-c18d0c7668e494e41f194b891d5a8f562cf217c7adb76406c1881f1812debabe
+1ab1a78400d6fac0458c31aa8680ee9ca7bec0f04a88724a15c3cef3edd855ea
 ```

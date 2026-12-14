@@ -2,14 +2,14 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.5 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.6 · 63 presets · 9 looks · 720p to 4K**
 
-[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip)
+[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip)
 · [First-time setup](#prerequisites)
 · [Choose a preset](#choose-a-preset)
 · [Update an existing installation](#update-an-existing-installation)
 · [Troubleshooting](#troubleshooting)
-· [What's new in v0.9.5](#whats-new-in-v095)
+· [What's new in v0.9.6](#whats-new-in-v096)
 
 ## Prerequisites
 
@@ -56,7 +56,7 @@ For more about RetroArch's shader setup, see the
 
 For a first installation, complete the [prerequisites](#prerequisites) before copying the pack.
 
-1. Extract the [OptiShaders preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip).
+1. Extract the [OptiShaders preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip).
    On the release page, choose **`OptiShaders-ColecoVision-Gearcoleco.zip`**
    under **Assets**. GitHub's **Source code** archives contain a snapshot of
    the repository. The **Code → Download ZIP** step above applies only to
@@ -230,7 +230,7 @@ additional shader scaling.
    and folder. Automatic presets normally live in RetroArch's configuration
    directory, and named presets normally use the **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
-2. Download and extract the [v0.9.5 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.5/OptiShaders-ColecoVision-Gearcoleco.zip).
+2. Download and extract the [v0.9.6 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip).
    Copy its **`OptiShaders`** folder into the same Slang shader directory,
    replacing the supplied preset and shader files. Keep the included license notices.
 3. Restore each look according to the changes you made.
@@ -252,9 +252,10 @@ additional shader scaling.
 
 **Update Slang Shaders** refreshes the shared collection. Install the full
 OptiShaders ZIP to update the bundled shaders too. If you use a custom full
-preset, check these two paths inside the installed `OptiShaders/` folder.
+preset, check these three paths inside the installed `OptiShaders/` folder.
 
 - The horizontal filter uses `shaders/optishaders-guest-ntsc-pass1.slang`.
+- The scanline stage uses `shaders/optishaders-guest-ntsc-pass2.slang`.
 - The CRT mask uses `shaders/optishaders-guest-deconvergence-ntsc.slang`.
 
 Older full presets can also retain earlier NTSC stage paths or omit the field
@@ -299,7 +300,7 @@ Shared dependencies belong under
 ### Saved preset stalls at startup
 
 If a preset loads manually but stalls when a game starts, first check that the
-saved preset uses the v0.9.5 horizontal filter. See the [update steps](#update-an-existing-installation).
+saved preset uses the v0.9.6 horizontal filter. See the [update steps](#update-an-existing-installation).
 If you set a delay to work around this stall, you can try **0 ms** again after updating.
 
 If you still see a stall, try the 100 ms workaround in RetroArch.
@@ -311,7 +312,31 @@ If you still see a stall, try the 100 ms workaround in RetroArch.
 
 This can give the core time to initialize before RetroArch applies the saved shader.
 
-## What's new in v0.9.5
+## What's new in v0.9.6
+
+- **Horizontal Blur Sigma.** At high settings, a light edge could turn dark
+  before getting lighter again. The filter now uses a smoother transition
+  when its weights would reverse the edge.
+- **Rolling Scanlines.** The brightness profile now travels with each line.
+  At very slow speeds saved between slider steps, the scanlines move while
+  the picture stays still.
+- **Half-resolution edges.** With **Internal Resolution Y** set to **0.5** and
+  **No-scanline mode** enabled, adjacent rows now blend in the correct order.
+- **Preset credits.** Each preset now includes a dated modification notice
+  and the path to the supplied GPLv3 license.
+
+All 63 presets keep their settings. If you've saved a custom look, follow
+the [update steps](#update-an-existing-installation) before replacing any files.
+
+To check the preset version, open a supplied `.slangp` file in a text editor.
+Its first line starts with `# OptiShaders ColecoVision v0.9.6;`. The header
+identifies the preset only. To check for a partial update, compare the three
+[shader files listed in the update steps](#update-an-existing-installation)
+with the matching files from a freshly extracted ZIP.
+
+## Changes in earlier releases
+
+### What's new in v0.9.5
 
 - **Horizontal Blur Sigma.** Some settings could turn a small change in grey
   into a bright or dark stripe. The horizontal filter now keeps those
@@ -322,19 +347,6 @@ This can give the core time to initialize before RetroArch applies the saved sha
 - **CRT Mask Zoom.** With **CRT Mask** set to **3**, the colour pattern now
   stays aligned across each row as you change the zoom. At **CRT Mask Size**
   **1**, a zoomed pattern may shift by one mask column to restore alignment.
-
-All 63 supplied presets keep their settings. They use **Horizontal Blur Sigma**
-**0.8** and **RGB** layout. None selects mask 3. If you have saved your own
-settings, see [how to update](#update-an-existing-installation) before replacing
-any files.
-
-To check the preset version, open a supplied `.slangp` file in a text editor.
-Its first line starts with `# OptiShaders ColecoVision v0.9.5;`. The header
-identifies the preset only. To check for a partial update, compare both
-[shader files listed in the update steps](#update-an-existing-installation)
-with the matching files from a freshly extracted ZIP.
-
-## Changes in earlier releases
 
 ### What's new in v0.9.4
 
@@ -420,10 +432,13 @@ existing installation, follow the [update steps](#update-an-existing-installatio
 
 ## Credits and licenses
 
-Presets are adapted from
-[RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC). Shared CRT
-shaders are by guest(r), Dr. Venom, and contributors, distributed through
-[libretro's Slang collection](https://github.com/libretro/slang-shaders).
+OptiBunny adapted
+[Retro Crisis GDV-NTSC by RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)
+for ColecoVision with Gearcoleco. All 63 modified presets in the **2026-12-13**
+revision are licensed under the **GNU General Public License, version 3 (GPLv3)**.
+
+The shared CRT shaders by guest(r), Dr. Venom and contributors come from
+[libretro’s Slang collection](https://github.com/libretro/slang-shaders).
 
 The three bundled Guest stages include OptiShaders changes for scanline
 boundaries, extreme scanline settings, zero horizontal-filter weight sums,
@@ -436,5 +451,5 @@ two custom signal stages use the supplied MIT license.
 Keep the supplied license notices with the pack:
 
 [Custom signal stages — MIT](licenses/Coleco-NTSC-MIT.txt) ·
-[RetroCrisis — GPL-3.0](licenses/RetroCrisis-GPL-3.0.txt) ·
+[Modified RetroCrisis presets — GPL-3.0](licenses/RetroCrisis-GPL-3.0.txt) ·
 [Guest stages — GPL-2.0-or-later](licenses/Guest-GPL-2.0.txt)
