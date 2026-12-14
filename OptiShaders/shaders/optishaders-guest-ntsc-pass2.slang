@@ -24,6 +24,9 @@
    
 */
 
+// OptiShaders modification, 2026-12-13: keep rolling beam shape in phase and
+// preserve row order in no-scanline mode at half internal resolution.
+
 // OptiShaders modification, 2026-11-23: reduce the rolling-scan product
 // before float conversion so large counters retain the spatial fraction.
 
@@ -432,7 +435,8 @@ void main()
 	vec2 pC4 = floor(OGL2Pos) * ps + 0.5*ps; pC4.y = pC4.y + float(inter6)*0.25*dy.y;
 	pC4.x = pos.x;
 
-	if (global.intres == 0.5 && prescalex < 1.5) pC4.y = floor(pC4.y * global.OriginalSize.y)*global.OriginalSize.w + 0.5*global.OriginalSize.w;
+	// With scanlines off, the interpolation below needs both half-row centers.
+	if (!interb && global.intres == 0.5 && prescalex < 1.5) pC4.y = floor(pC4.y * global.OriginalSize.y)*global.OriginalSize.w + 0.5*global.OriginalSize.w;
 	
 	if (interb && no_scanlines < 0.025 || hscan)  pC4.y = pos.y; else if (interb) pC4.y = pC4.y + smoothstep(0.40-0.5*no_scanlines, 0.60 + 0.5*no_scanlines, f)*SourceSize.w;	
 	
@@ -459,8 +463,12 @@ if (!interb || hscan)
 {	
 	// calculating scanlines
 
-	float shape1 = mix(scanline1, scanline2, f);
-	float shape2 = mix(scanline1, scanline2, 1.0-f);
+	// Move beam shape and distance together. Keep the image samples stationary.
+	float scanpix = global.OriginalSize.y/OutputSize.y;
+	float f1 = fract(f - rollingScanPhase(global.FrameCount, rolling_scan, scanpix));
+	float f2 = 1.0 - f1;
+	float shape1 = mix(scanline1, scanline2, f1);
+	float shape2 = mix(scanline1, scanline2, f2);
 	
 	float wt1 = st(f);
 	float wt2 = st(1.0-f);
@@ -491,10 +499,6 @@ if (!interb || hscan)
 	vec3 cref2 = mix(sctmp, scolor2, beam_size); float creff2 = pow(max(max(cref2.r,cref2.g),cref2.b), scan_falloff);
 
 	if (tds > 0.5) { shape1 = mix(scanline2, shape1, creff1); shape2 = mix(scanline2, shape2, creff2); }
-
-	float scanpix = global.OriginalSize.y/OutputSize.y;
-	float f1 = fract(f - rollingScanPhase(global.FrameCount, rolling_scan, scanpix));
-	float f2 = 1.0 - f1;
 
 	float mc1 = max(max(color1.r,color1.g),color1.b) + eps;
 	float mc2 = max(max(color2.r,color2.g),color2.b) + eps;
