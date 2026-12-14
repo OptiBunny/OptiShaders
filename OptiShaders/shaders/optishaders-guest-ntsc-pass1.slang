@@ -32,6 +32,7 @@
 // OptiShaders modification, 2026-12-04: skip filtering before the source width is available.
 
 // OptiShaders modification, 2026-12-12: stabilize cancelling horizontal weights.
+// OptiShaders modification, 2026-12-13: preserve edge direction at high blur.
 
 layout(push_constant) uniform Push
 {
@@ -189,7 +190,8 @@ void main()
 	// Signed taps can nearly cancel even on a flat grey edge. Measure the
 	// possible gain relative to the tap magnitudes, independent of scale.
 	// Fade to bilinear between 4x and 8x gain, before dividing by tiny sums.
-	float net = abs(wsum);
+	// A negative sum would reverse the center and side tap signs.
+	float net = wsum;
 	vec4 fallback = vec4(0.0);
 	if (net <= 0.25 * sumAbs || swsum == 0.0)
 	{
