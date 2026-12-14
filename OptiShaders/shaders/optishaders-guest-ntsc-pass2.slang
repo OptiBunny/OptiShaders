@@ -24,8 +24,9 @@
    
 */
 
-// OptiShaders modification, 2026-12-13: keep rolling beam shape in phase and
-// preserve row order in no-scanline mode at half internal resolution.
+// OptiShaders modification, 2026-12-13: keep rolling beam shape in phase,
+// keep the picture still at slow saved speeds and preserve row order
+// in no-scanline mode at half internal resolution.
 
 // OptiShaders modification, 2026-11-23: reduce the rolling-scan product
 // before float conversion so large counters retain the spatial fraction.
@@ -487,7 +488,8 @@ if (!interb || hscan)
 	ctmp = color00/(wt1+wt2);
 	vec3 sctmp = scolor0/(wt1+wt2);
 
-	if (abs(rolling_scan) > 0.005) 
+	// Saved speeds can fall between zero and the first slider step.
+	if (rolling_scan != 0.0)
 	{ 
 		color1 = ctmp; color2 = ctmp;
 		scolor1 = sctmp; scolor2 = sctmp;
