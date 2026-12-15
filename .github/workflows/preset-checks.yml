@@ -33,9 +33,6 @@ jobs:
           sparse-checkout: crt/shaders/guest
           persist-credentials: false
 
-      - name: Allow cancellation of the draft run
-        run: sleep 50
-
       - name: Verify the preset matrix, pass order and lookup textures
         run: |
           python3 -I -B - <<'PY'
