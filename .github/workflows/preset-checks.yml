@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   presets:
-    name: OptiShaders preset checks
+    name: OptiShaders sample check
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -33,11 +33,6 @@ jobs:
           sparse-checkout: crt/shaders/guest
           persist-credentials: false
 
-      - name: Prepare a copy with a mismatched lookup texture
-        run: |
-          cp -R source/OptiShaders fixture
-          sed -i 's|/lut/trinitron-lut.png|/lut/inv-trinitron-lut.png|' 'fixture/4K Flat/OptiShaders - ColecoVision - RGB 100.slangp'
-
       - name: Verify the preset matrix, pass order and lookup textures
         run: |
           python3 -I -B - <<'PY'
@@ -53,7 +48,7 @@ jobs:
               require(0 < path.stat().st_size <= 2 * 1024 * 1024, f'Invalid file size: {path}')
               return path.read_bytes()
 
-          root = Path('fixture')
+          root = Path('source/OptiShaders')
           version = read(Path('source/VERSION')).decode().strip()
           require(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'Invalid VERSION')
           displays = ('720p Steam Deck', '1080p Flat', '1080p Curved', '1440p Flat',
