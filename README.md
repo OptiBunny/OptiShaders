@@ -47,13 +47,6 @@ Choose from **720p**, **1080p**, **1440p**, or **4K** presets, with **Flat** and
 
 [Compare all nine looks](docs/USER_GUIDE.md#choose-a-preset) in the user guide.
 
-## Changes since v0.9.5
-
-v0.9.6 smooths edges at high blur settings and keeps the picture steady
-under slowly rolling scanlines. It also corrects row blending at half
-internal resolution with scanlines off. All 63 presets keep their settings.
-[See what changed](docs/USER_GUIDE.md#whats-new-in-v096).
-
 ## Credits and licenses
 
 ### Adapted from RetroCrisis
