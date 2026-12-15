@@ -1,0 +1,127 @@
+name: Check ColecoVision presets
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preset-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  presets:
+    name: OptiShaders preset checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the proposed presets and shaders
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          sparse-checkout: OptiShaders
+          persist-credentials: false
+
+      - name: Check out the shared Guest shaders
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: libretro/slang-shaders
+          ref: 2345ee91602a7404d3a1a6a5df6108d7305fdad4
+          path: shared
+          sparse-checkout: crt/shaders/guest
+          persist-credentials: false
+
+      - name: Prepare a copy with a mismatched lookup texture
+        run: |
+          cp -R source/OptiShaders fixture
+          sed -i 's|/lut/trinitron-lut.png|/lut/inv-trinitron-lut.png|' 'fixture/4K Flat/OptiShaders - ColecoVision - RGB 100.slangp'
+
+      - name: Verify the preset matrix, pass order and lookup textures
+        run: |
+          python3 -I -B - <<'PY'
+          from pathlib import Path
+          import re
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def read(path):
+              require(path.is_file() and path.resolve() == path.absolute(), f'Missing or linked file: {path}')
+              require(0 < path.stat().st_size <= 2 * 1024 * 1024, f'Invalid file size: {path}')
+              return path.read_bytes()
+
+          root = Path('fixture')
+          version = read(Path('source/VERSION')).decode().strip()
+          require(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'Invalid VERSION')
+          displays = ('720p Steam Deck', '1080p Flat', '1080p Curved', '1440p Flat',
+                      '1440p Curved', '4K Flat', '4K Curved')
+          looks = ('Badly Adjusted', 'Clean', 'Composite', 'Composite 100', 'Dirty',
+                   'RF', 'RGB', 'RGB 100', 'S-Video')
+          presets = {root / display / f'OptiShaders - ColecoVision - {look}.slangp': look
+                     for display in displays for look in looks}
+          require(set(root.rglob('*.slangp')) == set(presets), 'Unexpected or missing preset')
+
+          guest = '../../crt/shaders/guest/'
+          advanced = guest + 'advanced/'
+          local = '../shaders/optishaders-'
+          stock = advanced + 'stock.slang'
+          yc = local + 'colecovision-yc-pass1.slang'
+          ntsc = local + 'colecovision-ntsc-pass1.slang'
+          luts = ['trinitron', 'inv-trinitron', 'nec', 'ntsc']
+          textures = {f'SamplerLUT{i}': advanced + f'lut/{name}-lut.png'
+                      for i, name in enumerate(luts, 1)}
+
+          def passes(look):
+              signal = [yc if look in ('Clean', 'S-Video') else ntsc,
+                        advanced + 'ntsc/ntsc-pass2.slang', advanced + 'ntsc/ntsc-pass3.slang',
+                        advanced + 'custom-fast-sharpen.slang', yc if look == 'Badly Adjusted' else stock]
+              if look in ('RGB', 'RGB 100'):
+                  signal = [stock] * 5
+              blur = advanced if look == 'Composite 100' else guest + 'hd/'
+              return [stock, stock, advanced + 'afterglow0.slang', advanced + 'pre-shaders-afterglow.slang',
+                      *signal, advanced + 'avg-lum-ntsc.slang', advanced + 'linearize-ntsc.slang',
+                      local + 'guest-ntsc-pass1.slang', blur + 'gaussian_horizontal.slang',
+                      advanced + 'gaussian_vertical.slang', blur + 'bloom_horizontal.slang',
+                      advanced + 'bloom_vertical.slang', local + 'guest-ntsc-pass2.slang',
+                      local + 'guest-deconvergence-ntsc.slang']
+
+          dependencies = set(textures.values())
+          for path, look in presets.items():
+              lines = read(path).decode().splitlines()
+              require(lines and lines[0].startswith(f'# OptiShaders ColecoVision v{version};'),
+                      f'Preset version mismatch: {path}')
+              values = {}
+              for i, line in enumerate(lines, 1):
+                  if not line.strip() or line.lstrip().startswith('# '):
+                      continue
+                  match = re.fullmatch(r'\s*(\w+)\s*=\s*"([^"]*)"\s*', line, re.ASCII)
+                  require(match and match[1] not in values, f'Invalid or duplicate setting: {path} line {i}')
+                  values[match[1]] = match[2]
+              stages = passes(look)
+              expected = {f'shader{i}': ref for i, ref in enumerate(stages)}
+              expected.update(shaders=str(len(stages)), textures=';'.join(textures), **textures)
+              actual = {k: v for k, v in values.items()
+                        if re.fullmatch(r'shaders|shader[0-9]+|textures|SamplerLUT[0-9]+', k)}
+              require(actual == expected, f'Incorrect shader or texture bindings: {path}')
+              dependencies.update(stages)
+
+          # Resolve only known bindings. Never open an arbitrary path supplied in a preset.
+          bundled = set()
+          for ref in sorted(dependencies):
+              if ref.startswith(guest):
+                  path = Path('shared/crt/shaders/guest') / ref.removeprefix(guest)
+                  data = read(path)
+                  if path.suffix == '.png':
+                      require(data.startswith(b'\x89PNG\r\n\x1a\n'), f'Invalid lookup texture: {path}')
+              else:
+                  path = root / ref.removeprefix('../')
+                  bundled.add(path)
+                  shader = read(path).decode()
+                  for directive in ('#version 450', '#pragma stage vertex', '#pragma stage fragment'):
+                      require(directive in shader.splitlines(), f'Missing {directive} in {path}')
+          require(set(root.rglob('*.slang')) == bundled, 'Unexpected or missing bundled shader')
+          print(f'Checked {len(presets)} presets, {len(bundled)} bundled stages and {len(textures)} LUTs.')
+          PY
