@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   presets:
-    name: OptiShaders sample check
+    name: OptiShaders preset checks
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -32,6 +32,9 @@ jobs:
           path: shared
           sparse-checkout: crt/shaders/guest
           persist-credentials: false
+
+      - name: Allow cancellation of the draft run
+        run: sleep 50
 
       - name: Verify the preset matrix, pass order and lookup textures
         run: |
