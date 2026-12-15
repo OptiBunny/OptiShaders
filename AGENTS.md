@@ -54,6 +54,10 @@ These documents guide review; they do not establish that a change is correct.
   private development. Keep research, raw validation records, local configurations,
   logs, captures, machine paths and credentials out of the public tree and ZIP.
   Ignore rules alone do not establish that an artifact is safe.
+- The only public workflow exception is `.github/workflows/preset-checks.yml`.
+  On pull requests to `main`, it may check the public presets, bundled shaders
+  and pinned public Slang dependencies with read-only permissions. Keep the
+  workflow out of Git source archives and the installer ZIP.
 - Review the exact outgoing files, commit metadata, archive members, archive
   metadata, and relevant Git history. Use an explicit release file list and
   verify extracted bytes against the reviewed pack. Update the published ZIP
