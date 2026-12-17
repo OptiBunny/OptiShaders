@@ -85,7 +85,7 @@ with the pack.
 
 ## Download checksum
 
-Use this SHA-256 to check the downloaded ZIP or the [tagged repository copy](https://raw.githubusercontent.com/OptiBunny/OptiShaders/v0.9.6/downloads/OptiShaders-ColecoVision-Gearcoleco.zip).
+Compare the SHA-256 of the ZIP you downloaded from GitHub Releases with this value.
 
 ```text
 1ab1a78400d6fac0458c31aa8680ee9ca7bec0f04a88724a15c3cef3edd855ea
