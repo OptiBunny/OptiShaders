@@ -23,7 +23,7 @@ that all inputs, GPUs, and future dependency versions have been tested.
 
 ## Scope and dependencies
 
-The pack contains 63 `.slangp` presets, five `.slang` shader sources, a user
+The pack contains 49 `.slangp` presets, five `.slang` shader sources, a user
 guide, and license texts. It contains no emulator executable, core, BIOS, game,
 installer, background service, or network client. Installation is a file-copy
 operation performed by the user or their chosen extraction tool.
@@ -129,15 +129,15 @@ validation. Development tooling is not part of this public product repository:
   the declared speed range or finite positive pixel-scale domain retain the
   earlier expression. Do not replace this calculation with a fixed frame period
   or a rounded speed-times-scale product.
-  RF signal noise uses a deliberate 65,536-frame seed cycle in the 49 supplied
+  RF signal noise uses a deliberate 65,536-frame seed cycle in the 42 supplied
   NTSC signal presets. Only their shared NTSC reconstruction stage at pass 6
-  receives `frame_count_mod6 = "65536"`; the 14 RGB presets using a stock stage
+  receives `frame_count_mod6 = "65536"`; the seven RGB presets using a stock stage
   at that position remain unchanged. This is a new bounded seed policy, not a
   claimed period of the upstream noise hash. It preserves the first 65,536
   counter values and integer odd/even parity while bounding time inputs before
   float conversion. For custom rainbow settings, this also prevents loss of
   frame parity in that conversion. The cycle applies when RF noise is enabled
-  in the 42 NTSC presets whose noise gains default to zero, as well as the seven
+  in the 35 NTSC presets whose noise gains default to zero, as well as the seven
   supplied RF looks. Noise levels, other pass counters, the pass-10 modulus of
   2 and the full pass-16 counter used for rolling scanlines remain unchanged.
   At shared Slang revision `2345ee91602a7404d3a1a6a5df6108d7305fdad4`, pass 6
