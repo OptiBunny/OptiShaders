@@ -2,14 +2,16 @@
 
 CRT-style shader presets for **ColecoVision in RetroArch**, using the **Gearcoleco** core.
 
-**v0.9.6 · 63 presets · 9 looks · 720p to 4K**
+**v0.9.7 · 49 presets · 7 looks · 720p to 4K**
 
-[Download OptiShaders](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip)
+**Unreleased preview** · The [published v0.9.6 guide](https://github.com/OptiBunny/OptiShaders/blob/v0.9.6/docs/USER_GUIDE.md) covers the nine-look pack.
+
+[Download the current release (v0.9.6)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip)
 · [First-time setup](#prerequisites)
 · [Choose a preset](#choose-a-preset)
 · [Update an existing installation](#update-an-existing-installation)
 · [Troubleshooting](#troubleshooting)
-· [What's new in v0.9.6](#whats-new-in-v096)
+· [What's new in v0.9.7](#whats-new-in-v097)
 
 ## Prerequisites
 
@@ -56,7 +58,7 @@ For more about RetroArch's shader setup, see the
 
 For a first installation, complete the [prerequisites](#prerequisites) before copying the pack.
 
-1. Extract the [OptiShaders preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip).
+1. Extract the preset pack for the version you are installing.
    On the release page, choose **`OptiShaders-ColecoVision-Gearcoleco.zip`**
    under **Assets**. GitHub's **Source code** archives contain a snapshot of
    the repository. The **Code → Download ZIP** step above applies only to
@@ -142,19 +144,17 @@ On Steam Deck's built-in **1280 × 800** screen, use **`720p Steam Deck`**.
 With the core and display settings above, the game viewport is **960 × 720**,
 so borders are expected.
 
-Every folder contains the same nine looks:
+Each folder contains the same seven looks.
 
 | Look | What to expect |
 | --- | --- |
 | **Clean** | Light filtering with clear detail and separated colour edges. |
 | **Dirty** | More analogue texture and colour fringing than Clean. |
-| **RGB** | Bypasses NTSC signal filtering while retaining CRT effects. |
+| **RGB** | Sharp colour boundaries and CRT scanlines. Bypasses NTSC filtering. |
 | **S-Video** | Separates brightness and colour, with softer colour detail than RGB. |
-| **Composite** | Colour bleed, fringing, and moderate softness. |
+| **Composite** | Softer edges and colour bleed, with the same bloom settings as RGB. |
 | **RF** | Extra filtering and delay, with subtle signal noise. |
 | **Badly Adjusted** | Stronger colour artifacts, a warmer picture, and slight static skew. |
-| **RGB 100** | RGB signal treatment with a distinct RetroCrisis 100 CRT profile. |
-| **Composite 100** | Composite signal treatment with a distinct RetroCrisis 100 CRT profile. |
 
 Open **Quick Menu → Shaders**, turn **Video Shaders** on, and choose
 **Load Preset**. For example, the 1080p Flat Composite preset is:
@@ -225,15 +225,27 @@ additional shader scaling.
 
 ## Update an existing installation
 
+**Moving from v0.9.6 or earlier?** The supplied **RGB** and **Composite**
+presets now use the former **RGB 100** and **Composite 100** profiles. Simple
+presets referencing the short names will load the new looks. References to
+files ending in `100.slangp` will need updating. Full presets keep their own
+passes and settings.
+
+To keep the old looks available, rename the old folder to `OptiShaders-0.9.6`
+alongside `crt/` before installing the preview. Keeping it at that level
+preserves the relative paths to the shared shaders. Reload any old looks
+from the renamed folder and save them again at their original scope.
+
 1. Back up edited pack files and saved OptiShaders presets. For each automatic
    preset, record its scope. For each manually named preset, record its filename
    and folder. Automatic presets normally live in RetroArch's configuration
    directory, and named presets normally use the **Video Shader** directory. See
    [RetroArch's preset storage guidance](https://docs.libretro.com/guides/shaders/#shader-presets).
-2. Download and extract the [v0.9.6 preset pack (ZIP)](https://github.com/OptiBunny/OptiShaders/releases/download/v0.9.6/OptiShaders-ColecoVision-Gearcoleco.zip).
-   Copy its **`OptiShaders`** folder into the same Slang shader directory,
-   replacing the supplied preset and shader files. Keep the included license notices.
-3. Restore each look according to the changes you made.
+2. If you haven’t renamed the old folder, move it to your backup location.
+   Copy the complete new **`OptiShaders`** folder, including its licenses,
+   alongside `crt/`. Merging the folders leaves old `100.slangp` files in the menu.
+3. Load each look you want to update. Choose **RGB** for an old **RGB 100**
+   save or **Composite** for an old **Composite 100** save.
    - If you **edited shader passes or their order**, keep the backed-up full
      preset. Load the matching updated preset and use the backup as a reference
      to rebuild your custom chain and parameters. Check the stage paths and test
@@ -300,7 +312,7 @@ Shared dependencies belong under
 ### Saved preset stalls at startup
 
 If a preset loads manually but stalls when a game starts, first check that the
-saved preset uses the v0.9.6 horizontal filter. See the [update steps](#update-an-existing-installation).
+saved preset uses the pack’s current horizontal filter. See the [update steps](#update-an-existing-installation).
 If you set a delay to work around this stall, you can try **0 ms** again after updating.
 
 If you still see a stall, try the 100 ms workaround in RetroArch.
@@ -312,7 +324,21 @@ If you still see a stall, try the 100 ms workaround in RetroArch.
 
 This can give the core time to initialize before RetroArch applies the saved shader.
 
-## What's new in v0.9.6
+## What's new in v0.9.7
+
+- **Seven looks per folder.** The previous RGB looked too much like Clean,
+  and the previous Composite looked too much like Dirty. We kept the more
+  distinctive **RGB 100** and **Composite 100** profiles and shortened their
+  names to **RGB** and **Composite**.
+- **Less bloom on Composite.** Bright lettering and highlights now use the
+  same bloom settings as RGB. Composite keeps its softer edges and colour bleed.
+
+If you saved one of these looks in RetroArch, follow the
+[update steps](#update-an-existing-installation) to load it under the new name.
+
+## Changes in earlier releases
+
+### What's new in v0.9.6
 
 - **Horizontal Blur Sigma.** At high settings, a light edge could turn dark
   before getting lighter again. The filter now uses a smoother transition
@@ -326,15 +352,13 @@ This can give the core time to initialize before RetroArch applies the saved sha
   and the path to the supplied GPLv3 license.
 
 All 63 presets keep their settings. If you've saved a custom look, follow
-the [update steps](#update-an-existing-installation) before replacing any files.
+the [update steps](https://github.com/OptiBunny/OptiShaders/blob/v0.9.6/docs/USER_GUIDE.md#update-an-existing-installation) before replacing any files.
 
 To check the preset version, open a supplied `.slangp` file in a text editor.
 Its first line starts with `# OptiShaders ColecoVision v0.9.6;`. The header
 identifies the preset only. To check for a partial update, compare the three
-[shader files listed in the update steps](#update-an-existing-installation)
+[shader files listed in the update steps](https://github.com/OptiBunny/OptiShaders/blob/v0.9.6/docs/USER_GUIDE.md#update-an-existing-installation)
 with the matching files from a freshly extracted ZIP.
-
-## Changes in earlier releases
 
 ### What's new in v0.9.5
 
@@ -434,8 +458,9 @@ existing installation, follow the [update steps](#update-an-existing-installatio
 
 OptiBunny adapted
 [Retro Crisis GDV-NTSC by RetroCrisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)
-for ColecoVision with Gearcoleco. All 63 modified presets in the **2026-12-13**
-revision are licensed under the **GNU General Public License, version 3 (GPLv3)**.
+for ColecoVision with Gearcoleco. The RGB and Composite looks use the NES 100
+profiles. The other five use the MSX profiles. All 49 modified presets
+are licensed under the **GNU General Public License, version 3 (GPLv3)**.
 
 The shared CRT shaders by guest(r), Dr. Venom and contributors come from
 [libretro’s Slang collection](https://github.com/libretro/slang-shaders).

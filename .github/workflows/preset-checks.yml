@@ -53,8 +53,8 @@ jobs:
           require(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'Invalid VERSION')
           displays = ('720p Steam Deck', '1080p Flat', '1080p Curved', '1440p Flat',
                       '1440p Curved', '4K Flat', '4K Curved')
-          looks = ('Badly Adjusted', 'Clean', 'Composite', 'Composite 100', 'Dirty',
-                   'RF', 'RGB', 'RGB 100', 'S-Video')
+          looks = ('Badly Adjusted', 'Clean', 'Composite', 'Dirty',
+                   'RF', 'RGB', 'S-Video')
           presets = {root / display / f'OptiShaders - ColecoVision - {look}.slangp': look
                      for display in displays for look in looks}
           require(set(root.rglob('*.slangp')) == set(presets), 'Unexpected or missing preset')
@@ -73,9 +73,9 @@ jobs:
               signal = [yc if look in ('Clean', 'S-Video') else ntsc,
                         advanced + 'ntsc/ntsc-pass2.slang', advanced + 'ntsc/ntsc-pass3.slang',
                         advanced + 'custom-fast-sharpen.slang', yc if look == 'Badly Adjusted' else stock]
-              if look in ('RGB', 'RGB 100'):
+              if look == 'RGB':
                   signal = [stock] * 5
-              blur = advanced if look == 'Composite 100' else guest + 'hd/'
+              blur = advanced if look == 'Composite' else guest + 'hd/'
               return [stock, stock, advanced + 'afterglow0.slang', advanced + 'pre-shaders-afterglow.slang',
                       *signal, advanced + 'avg-lum-ntsc.slang', advanced + 'linearize-ntsc.slang',
                       local + 'guest-ntsc-pass1.slang', blur + 'gaussian_horizontal.slang',
@@ -95,6 +95,10 @@ jobs:
                   match = re.fullmatch(r'\s*(\w+)\s*=\s*"([^"]*)"\s*', line, re.ASCII)
                   require(match and match[1] not in values, f'Invalid or duplicate setting: {path} line {i}')
                   values[match[1]] = match[2]
+              if look in ('RGB', 'Composite'):
+                  # Both looks share the same bloom controls, including on Steam Deck.
+                  for key, expected_value in (('bloom', '0'), ('mask_bloom', '0'), ('glow', '0.08')):
+                      require(values.get(key) == expected_value, f'Unexpected {key} setting: {path}')
               stages = passes(look)
               expected = {f'shader{i}': ref for i, ref in enumerate(stages)}
               expected.update(shaders=str(len(stages)), textures=';'.join(textures), **textures)
