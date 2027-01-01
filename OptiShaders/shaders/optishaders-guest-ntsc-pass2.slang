@@ -24,6 +24,9 @@
    
 */
 
+// OptiShaders modification, 2026-12-21: keep vertical sampling continuous
+// across row boundaries in no-scanline mode above 0.8.
+
 // OptiShaders modification, 2026-12-13: keep rolling beam shape in phase,
 // keep the picture still at slow saved speeds and preserve row order
 // in no-scanline mode at half internal resolution.
@@ -439,7 +442,21 @@ void main()
 	// With scanlines off, the interpolation below needs both half-row centers.
 	if (!interb && global.intres == 0.5 && prescalex < 1.5) pC4.y = floor(pC4.y * global.OriginalSize.y)*global.OriginalSize.w + 0.5*global.OriginalSize.w;
 	
-	if (interb && no_scanlines < 0.025 || hscan)  pC4.y = pos.y; else if (interb) pC4.y = pC4.y + smoothstep(0.40-0.5*no_scanlines, 0.60 + 0.5*no_scanlines, f)*SourceSize.w;	
+	if ((interb && no_scanlines < 0.025) || hscan)
+		pC4.y = pos.y;
+	else if (interb)
+	{
+		float phase;
+		if (no_scanlines <= 0.8)
+			phase = smoothstep(0.40-0.5*no_scanlines, 0.60+0.5*no_scanlines, f);
+		else
+		{
+			// Normalize the wider curve to reach both row centers.
+			float width = 0.2 + no_scanlines;
+			phase = f + 2.0*f*(1.0-f)*(2.0*f-1.0)/(3.0*width*width-1.0);
+		}
+		pC4.y += phase * SourceSize.w;
+	}
 	
 	vec3 color1 = COMPAT_TEXTURE(Pass1, pC4      ).rgb;
 	vec3 scolor1 = 	COMPAT_TEXTURE(Pass1, pC4      ).aaa;
